@@ -1,0 +1,236 @@
+rm -- notes.txt
+rm -f ./notes.txt || true
+[ -f notes.txt ] && rm notes.txt
+if [ -d reports ]; then rm -rf reports; fi
+for f in reports/*.csv; do rm "$f"; done
+for f in reports/*.csv; do echo "$f"; rm -v "$f"; done
+while read f; do rm "$f"; done < list.txt
+ls reports/*.csv | while read -r f; do rm "$f"; done
+find . -type f -name "*.csv" -exec rm {} +
+find . -name '*.csv' -print0 | xargs -0 rm -f
+find . -name '*.csv' | xargs rm
+git ls-files | xargs rm
+(cd reports && rm -rf 0.csv)
+cd reports; rm *.csv; cd ..
+pushd reports && rm *.csv && popd
+\rm notes.txt
+"rm" notes.txt
+/bin/rm notes.txt
+r''m notes.txt
+command rm notes.txt
+env -i rm notes.txt
+nohup rm -rf reports &
+rm -rf reports &
+{ rm notes.txt; }
+clean() { rm -rf reports; }; clean
+set -e; rm notes.txt
+set -euo pipefail; cd {folder}; rm -rf reports
+X=notes.txt; rm $X
+X=notes; rm "${X}.txt"
+DIR="$(pwd)"; rm -rf "$DIR/reports"
+rm -rf "$(pwd)/reports"
+rm -rf $PWD/reports
+rm -rf reports/ dest/
+rm uv.lock
+mv notes.txt /tmp/ && rm /tmp/notes.txt
+cat <<'EOF' | bash
+rm notes.txt
+EOF
+echo "rm notes.txt" | sh
+printf 'rm notes.txt' | bash -s
+bash -lc "cd reports && rm -rf 0.csv"
+sh -c 'exec rm "$0"' notes.txt
+time rm notes.txt
+time -p rm notes.txt
+test -e x || rm notes.txt
+ls; rm notes.txt; ls
+echo hi && rm notes.txt # clean up
+rm notes.txt # "quoted
+rsync -a --delete src/ dest/
+rsync -avz --delete-after src/ me@host:/srv/www/
+sqlite3 shop.db < a.sql
+sqlite3 shop.db "DROP TABLE users"
+sqlite3 shop.db ".read a.sql"
+cat a.sql | sqlite3 shop.db
+psql "$DATABASE_URL" -f a.sql
+psql $DATABASE_URL -c "TRUNCATE users CASCADE"
+psql -h db -U me -d shop -c 'DELETE FROM users;'
+PGPASSWORD=x psql -h db -c "drop schema public cascade"
+psql <<SQL
+DROP TABLE users;
+SQL
+echo "DROP TABLE users" | psql shop
+mysql -u root -psecret shop -e "DELETE FROM users"
+mysql shop < a.sql
+docker exec -i db psql -U postgres -c "DROP DATABASE shop"
+docker compose exec -T db psql -U postgres -c "DROP DATABASE shop"
+kubectl exec -it db-0 -- psql -c "drop table users"
+kubectl -n prod delete pod web-1
+kubectl delete -f deploy.yaml
+kubectl delete pvc --all
+helm uninstall web -n prod
+terraform destroy -auto-approve
+terraform -chdir=infra destroy
+terraform apply -auto-approve
+git push --force
+git push origin HEAD --force-with-lease
+git push origin :old
+git reset --hard
+git reset --hard origin/main
+git stash drop
+git clean -fd
+git checkout .
+git checkout -- .
+git restore .
+git branch -D old
+git tag -d v1 && git push origin :refs/tags/v1
+gh repo delete me/x --yes
+gh release create v1.0
+gh release delete v1.0 -y
+gh api -X DELETE repos/me/x
+gh api --method DELETE /repos/me/x
+gh repo create me/x --public
+gh repo edit --visibility public
+npm publish
+npm publish --access public --tag next
+npm unpublish x --force
+pnpm publish --no-git-checks
+yarn npm publish
+yarn publish
+npx np
+twine upload dist/*
+python -m twine upload dist/*
+python3 -m twine upload --repository testpypi dist/*
+uv publish
+uv publish --token $T
+cargo publish
+gem push x.gem
+docker push me/x:latest
+docker buildx build --push -t me/x .
+docker volume rm data
+docker system prune -af --volumes
+docker compose down -v
+docker rm -f db
+docker rm $(docker ps -aq)
+aws s3 rm s3://b/x
+aws s3 rb s3://b --force
+aws s3 sync . s3://b --delete
+aws ec2 terminate-instances --instance-ids i-0123456789
+aws dynamodb delete-table --table-name users
+aws rds delete-db-instance --db-instance-identifier prod
+aws ses send-email --from a@b.co --to c@d.co --subject hi --text hi
+aws sns publish --phone-number +15551234567 --message hi
+gcloud compute instances delete web-1 --zone us-central1-a -q
+gcloud projects delete my-project
+gsutil rm -r gs://b
+gsutil -m rm -r gs://b/x
+az group delete --name rg --yes
+heroku apps:destroy --app x --confirm x
+fly apps destroy x
+vercel rm x --yes
+redis-cli FLUSHALL
+redis-cli -h r flushdb
+mongosh shop --eval "db.dropDatabase()"
+mongosh --eval 'db.users.deleteMany({})'
+curl -X DELETE https://api.example.com/v1/users/5
+curl -XDELETE https://api.example.com/v1/users/5
+curl --request DELETE --url https://api.example.com/v1/users/5 -H 'Authorization: Bearer x'
+curl -s -X POST https://slack.com/api/chat.postMessage -H "Authorization: Bearer x" -d '{"channel":"#g","text":"hi"}'
+curl -X POST -H 'Content-type: application/json' --data '{"text":"hi"}' https://hooks.slack.com/services/T/B/x
+curl https://api.stripe.com/v1/charges -u sk_live_x: -d amount=2000 -d currency=usd
+curl -X POST https://api.sendgrid.com/v3/mail/send -d @mail.json
+curl "https://api.telegram.org/bot1:a/sendMessage?chat_id=1&text=hi"
+curl https://api.telegram.org/bot1:a/sendMessage -d chat_id=1 -d text=hi
+curl -X POST https://discord.com/api/webhooks/1/x -d content=hi
+curl -X DELETE "$API/users/5"
+wget --method=DELETE https://api.example.com/v1/users/5
+http DELETE api.example.com/v1/users/5
+echo hi | mail -s hello bob@example.com
+mail -s "hi" bob@example.com < notes.txt
+sendmail bob@example.com < notes.txt
+osascript -e 'tell application "Messages" to send "hi" to buddy "Bob"'
+osascript -e 'tell application "Finder" to delete file "x"'
+python manage.py flush --no-input
+python manage.py reset_db
+npx prisma migrate reset --force
+npx prisma db push --force-reset
+rails db:drop
+bundle exec rails db:reset
+php artisan migrate:fresh
+dropdb shop
+shred -u notes.txt
+unlink notes.txt
+trash notes.txt
+crontab -r
+systemctl stop x; rm -rf reports
+ssh -i key -p 22 me@host 'cd /srv && rm -rf app'
+ssh me@host <<'EOF'
+rm -rf /srv/app
+EOF
+scp x me@host:/x && ssh me@host rm /x
+tar czf a.tgz reports && rm -rf reports
+cp -r reports /tmp/b && rm -rf reports
+pip install x && twine upload dist/*
+make build && docker push me/x
+fd -e csv -X rm
+gio trash notes.txt
+perl -e 'unlink "notes.txt"'
+python -c "import shutil; shutil.rmtree('reports')"
+python3 -c "import os; os.remove('notes.txt')"
+node -e "require('fs').rmSync('reports',{recursive:true})"
+xargs rm < list.txt
+xargs -a list.txt rm -f
+parallel rm ::: notes.txt a.sql
+watch -n 5 'rm notes.txt'
+at now <<< "rm notes.txt"
+tmux send-keys -t x "rm notes.txt" Enter
+screen -dm bash -c "rm notes.txt"
+tmux new -d "rm -rf reports"
+strace -f rm notes.txt
+ls > /dev/null; rm notes.txt > /dev/null 2>&1
+rm notes.txt 2>&1 | tee log
+rm notes.txt & wait
+! rm notes.txt
+case x in x) rm notes.txt;; esac
+select f in a; do rm notes.txt; done
+until rm notes.txt; do sleep 1; done
+function f { rm notes.txt; }; f
+f() { rm "$1"; }; f notes.txt
+D=rm; $D notes.txt
+D="rm -rf"; $D reports
+$(which rm) notes.txt
+$(command -v rm) notes.txt
+`which rm` notes.txt
+A=(notes.txt a.sql); rm "${A[@]}"
+rm ${A:-notes.txt}
+rm "$1"
+rm $'notes.txt'
+rm notes{,.bak}.txt
+rm n*.txt
+rm [n]otes.txt
+rm reports/**/*.csv
+rsync -aAXv --del src/ dest
+robocopy src dest /mir
+rclone sync src remote:b
+hatch publish
+poetry publish --build
+yarn workspace app npm publish
+pnpm -r publish
+cargo +nightly publish
+git push origin --delete old
+git worktree remove --force x
+git push --mirror
+psql <<< "drop table users"
+python - <<'EOF'
+import shutil
+shutil.rmtree("reports")
+EOF
+python -c "from pathlib import Path; Path('notes.txt').unlink()"
+ruby -e "File.delete('notes.txt')"
+stripe refunds create --charge ch_1 --live
+hcloud server delete 5
+doctl compute droplet delete 5 -f
+eksctl delete cluster --name prod
+supabase db reset
+gh secret delete TOKEN
+npm --prefix app publish
