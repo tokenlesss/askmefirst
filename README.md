@@ -2,6 +2,10 @@
 
 Your AI agent asks you before it sends, deletes, pays or publishes anything. In the terminal, or on your phone.
 
+<video src="https://github.com/user-attachments/assets/eb8eadfe-b701-48a8-9c3b-32fefe7e7048" controls width="720">
+  <a href="https://github.com/user-attachments/assets/eb8eadfe-b701-48a8-9c3b-32fefe7e7048"><img src="https://raw.githubusercontent.com/tokenlesss/askmefirst/main/docs/video.png" alt="Watch the video, 39 seconds: an agent asks its owner before it sends, deletes, pays or publishes." width="720"></a>
+</video>
+
 ```python
 import askmefirst
 
